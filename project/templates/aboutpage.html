@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About • BloodLink</title>
+  <style>
+    :root{
+      --bg:#0b0f14; --card:#121821; --text:#e9f0f7; --muted:#8aa0b2;
+      --brand:#ff4757; --accent:#22c55e; --radius:14px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    @media (prefers-color-scheme:light){
+      :root{ --bg:#f7fafc; --card:#fff; --text:#0b2239; --muted:#5f7183; --shadow:0 10px 30px rgba(0,0,0,.08) }
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    .container{max-width:1100px;margin:0 auto;padding:28px 20px 64px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .brand{display:flex;gap:10px;align-items:center}
+    .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),#ff7a88);color:#fff;box-shadow:var(--shadow)}
+    .title{font-weight:800}
+    .about{color:var(--muted);max-width:65ch;margin:8px 0 20px}
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow)}
+    /* Stats */
+    .stats{grid-column:1/-1;display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+    @media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.stats{grid-template-columns:1fr}}
+    .stat{padding:18px;display:flex;gap:14px;align-items:center}
+    .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px dashed rgba(255,255,255,.15);background:rgba(255,71,87,.12)}
+    .label{color:var(--muted);font-size:.92rem}
+    .value{font-weight:800;font-size:1.6rem}
+    /* Columns */
+    .col-left{grid-column:span 8;display:grid;gap:16px}
+    .col-right{grid-column:span 4;display:grid;gap:16px}
+    @media (max-width:900px){.col-left,.col-right{grid-column:1/-1}}
+    .section{padding:18px}
+    .section h2{margin:0 0 6px;font-size:1.1rem}
+    .sub{margin:0 0 12px;color:var(--muted)}
+    /* Matches */
+    .badges{display:flex;gap:8px;flex-wrap:wrap}
+    .badge{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(34,197,94,.12);font-size:.85rem}
+    .list{display:grid;gap:10px;margin-top:8px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.02)}
+    .who{display:flex;align-items:center;gap:12px}
+    .avatar{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:#1f2833;color:#fff;border:1px solid rgba(255,255,255,.08)}
+    .meta{display:grid;line-height:1.2}
+    .name{font-weight:700}
+    .small{color:var(--muted);font-size:.88rem}
+    .btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--text);cursor:pointer}
+    .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+    .btn:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(255,71,87,.4)}
+    /* Profile */
+    .profile{display:grid;gap:12px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width:420px){.grid2{grid-template-columns:1fr}}
+    .field{padding:10px;border:1px dashed rgba(255,255,255,.18);border-radius:10px}
+    .field .label{color:var(--muted);font-size:.85rem}
+    .field .val{font-weight:700}
+    footer{margin-top:28px;color:var(--muted);text-align:center;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+        <div class="brand">
+            <div class="logo" aria-hidden="true">🩸</div>
+            <div class="title"><h1>WELCOME TO BLOOD DONOR FINDER</h1></div>
+          </div>
+          <nav><span class="badge" aria-label="version">v1.0</span></nav>
+        </header>
+    
+    
+        <!-- Stats -->
+        <section class="stats" aria-label="Key stats">
+          <div class="card stat" role="status" aria-live="polite">
+            <div class="icon" aria-hidden="true">👥</div>
+            <div>
+              <div class="label">Registered Donors</div>
+              <div class="value" id="donors" data-target="0">0</div>
+            </div>
+          </div>
+          <div class="card stat" role="status" aria-live="polite">
+            <div class="icon" aria-hidden="true">🧪</div>
+            <div>
+              <div class="label">Available Blood Bags</div>
+              <div class="value" id="bags" data-target="0">0</div>
+            </div>
+          </div>
+          <div class="card stat" role="status" aria-live="polite">
+            <div class="icon" aria-hidden="true">🤝</div>
+            <div>
+              <div class="label">Recent Donations (30 days)</div>
+              <div class="value" id="donations" data-target="0">0</div>
+            </div>
+          </div>
+          <div class="card stat" role="status" aria-live="polite">
+            <div class="icon" aria-hidden="true">💓</div>
+            <div>
+              <div class="label">Lives Saved </div>
+              <div class="value" id="lives" data-target="0">0</div>
+            </div>
+          </div>
+        </section>
+    
+        <section class="grid" style="margin-top:16px">
+          <!-- Left -->
+          <div class="col-left">
+            <div class="card section">
+              <h2>Live Matches Nearby</h2>
+              <p class="sub">Auto-updates as donors change availability or recipients request help.</p>
+    
+          <!-- Right -->
+          <aside class="col-right">
+            <div class="card section">
+              <h2>Your Profile</h2>
+              <div class="profile">
+                <div style="display:flex;gap:12px;align-items:center">
+                  <div>
+                    <div class="small">Sign in to view or edit your profile.</div>
+                  </div>
+                </div>
+    
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                  <button class="btn primary" id="signIn">Sign In</button>
+                  <button class="btn" id="create">Create Profile</button>
+                </div>
+                <p class="sub">After signing in, your details and quick actions appear here.</p>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <footer>Built with ♥ to connect donors and save lives.</footer>
+      </div>
+    
+      <script>
+        // Counter animation
+        const ease = t => t*(2-t);
+        function animate(el, to, ms=1100){
+          const start=0, t0=performance.now();
+          const step=now=>{
+            const p=Math.min(1,(now-t0)/ms);
+            el.textContent=Math.round(start+(to-start)*ease(p)).toLocaleString();
+            if(p<1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+        document.querySelectorAll('.value[data-target]').forEach(el=>{
+          const n=parseInt(el.dataset.target,10)||0; animate(el,n);
+        });
+    
+        // Demo: fake sign-in to reveal profile fields
+        document.getElementById('signIn')?.addEventListener('click', ()=>{
+          const fields=document.querySelectorAll('.grid2 .val');
+          fields[0].textContent='A+';
+          fields[1].textContent='2025-07-03';
+          fields[2].textContent='2025-10-03';
+          fields[3].textContent='St. Jude Hospital';
+          document.querySelector('.small').textContent='You are signed in.';
+        });
+        document.getElementById('create')?.addEventListener('click', ()=> window.location.href='/register');
+      </script>
+    </body>
+    </html>                  

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navigation bar style */
+        nav {
+            background-color: #4CAF50;
+            display: flex;
+            justify-content: flex-end; /* Align buttons to the right */
+            padding: 10px 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-left: 10px; /* Space between buttons */
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #45a049;
+        }
+
+        /* Specific button styles */
+        .register-btn {
+            background-color: #161616;
+        }
+
+        .register-btn:hover {
+            background-color: #151515;
+        }
+
+        .about-btn {
+            background-color: #161616;
+        }
+
+        .about-btn:hover {
+            background-color: #1c1b1b;
+        }
+
+        .contact-btn {
+            background-color: #231c23;
+        }
+
+        .contact-btn:hover {
+            background-color: #090909;
+        }
+
+        .special-button {
+            background-color: #171717;
+        }
+
+        .special-button:hover {
+            background-color: #d32f2f;
+        }
+
+        /* Section styles */
+        .container {
+            padding: 30px;
+        }
+
+        .section {
+            margin: 25px 0;
+        }
+
+        .section h2 {
+            color: #b93939;
+        }
+
+        .section p {
+            font-size: 20px;
+            color: #666;
+        }
+
+        /* Bank inventory section */
+        .bank-inventory {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .bank-inventory input {
+            padding: 5px;
+            font-size: 16px;
+            margin: 10px;
+            border-radius: 10px;
+            border: 3px solid #ddd;
+        }
+
+        .bank-inventory .col {
+            width: 200px;
+        }
+
+        .bank-inventory button {
+            padding: 25px 35px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        .save-btn {
+            background-color: #28a745; /* place in a large button*/
+            color: white;
+        }
+
+        .save-btn:hover {
+            background-color: #218838;/* place in a large button*/
+        }
+
+        .reset-btn {
+            background-color: #ffc107;/* place in a large button*/
+            color: black;
+        }
+
+        .reset-btn:hover {
+            background-color: #e0a800;/* place in a large button*/
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation bar -->
+    <nav>
+        <a href="/register" class="register-btn">Register</a>
+        <a href="/about" class="about-btn">About</a>
+        <a href="/contact" class="contact-btn">Contact & Support</a>
+        <a href="/signin" class="special-button">Sign In</a>
+    </nav>
+
+    <!-- Main content container -->
+    <div class="container">
+
+        <!-- Safe Donation Basics section -->
+        <div class="section">
+            <h2>Safe Donation Basics</h2>
+            <p>Blood donation is a safe and simple process.<Br> Before donating, make sure you're feeling healthy, hydrated, and have eaten a light meal.<Br> The process takes around 30-45 minutes.</p>
+        </div>
+
+        <!-- FAQ: Myths & Facts section -->
+        <div class="section">
+            <h2>FAQ: Myths & Facts</h2>
+            <ul>
+                <li><strong>Myth:</strong> Blood donation is painful.<Br><strong>Fact:</strong> Blood donation is a quick and simple procedure. You may feel a small pinch, but it's generally not painful.</li>
+                <li><strong>Myth:</strong> Donating blood can make you weak.<Br><strong>Fact:</strong> After donating, you can return to normal activities soon after. Your body replaces the lost blood volume within a few hours.</li>
+                <li><strong>Myth:</strong> Only older people need blood donations.<Br><strong>Fact:</strong> People of all ages may need blood, from children with medical conditions to adults in accidents.</li>
+            </ul>
+        </div>
+
+        <!-- Bank Inventory section -->
+        <div class="section">
+            <h2>Update Bank Inventory</h2>
+            <div class="bank-inventory">
+                <div class="col">
+                    <label for="bank-name">Bank Name</label>
+                    <input type="text" id="bank-name" placeholder="Enter Bank Name">
+                </div>
+                <div class="col">
+                    <label for="location">Location/City</label>
+                    <input type="text" id="location" placeholder="Enter Location/City">
+                </div>
+
+                <div class="col">
+                    <label for="blood-group-a">A+</label>
+                    <input type="number" id="blood-group-a" placeholder="Count">
+                </div>
+                <div class="col">
+                    <label for="blood-group-b">B+</label>
+                    <input type="number" id="blood-group-b" placeholder="Count">
+                </div>
+                <div class="col">
+                    <label for="blood-group-ab">AB+</label>
+                    <input type="number" id="blood-group-ab" placeholder="Count">
+                </div>
+                <div class="col">
+                    <label for="blood-group-o">O+</label>
+                    <input type="number" id="blood-group-o" placeholder="Count">
+                </div>
+
+                <div class="col">
+                    <label for="blood-group-a-minus">A-</label>
+                    <input type="number" id="blood-group-a-minus" placeholder="Count">
+                </div>
+                <div class="col">
+                    <label for="blood-group-b-minus">B-</label>
+                    <input type="number" id="blood-group-b-minus" placeholder="Count">
+                </div>
+                <div class="col">
+                    <label for="blood-group-ab-minus">AB-</label>
+                    <input type="number" id="blood-group-ab-minus" placeholder="Count">
+                </div>
+                <div class="col">
+                    <label for="blood-group-o-minus">O-</label>
+                    <input type="number" id="blood-group-o-minus" placeholder="Count">
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="section">
+                <button class="save-btn">Save</button>
+                <button class="reset-btn">Reset</button>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
